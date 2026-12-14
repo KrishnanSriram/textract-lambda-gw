@@ -1,0 +1,10 @@
+region          = "us-east-1"
+name            = "textract-onepager"
+stage_name      = "prod"
+features        = "FORMS,TABLES"
+max_bytes       = 4500000
+enable_iam_auth = false
+
+tags = {
+  Owner = "platform-team"
+}

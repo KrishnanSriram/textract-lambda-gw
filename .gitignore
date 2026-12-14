@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------
+# Azure / project-specific
+# ---------------------------------------------------------------
+# Random resource-name suffix written by infra/00-env.sh. Each person
+# who deploys gets their own; committing it would make everyone
+# collide on the same globally unique names.
+infra/.env.generated
+
+# Local overrides of environment variables (endpoints, deployment names)
+.env
+.env.*
+!.env.example
+*.local.sh
+
+# Azure Developer CLI / Functions / Bicep build output, if you add them later
+.azure/
+local.settings.json
+*.bicep.json
+
+# Load-test output and ad-hoc run logs
+loadtest-*.txt
+*.log
+
+# Sample data: committed so readers can run the demo without Python.
+# It is deterministic (seed 42), so you can uncomment this to keep the
+# repo small and regenerate with: python data/generate_fintech_data.py
+# data/fintech_corpus.json
+
+# Any other generated corpora (e.g. --target-mb 50)
+data/*.generated.json
+
+# ---------------------------------------------------------------
+# Secrets: never commit these
+# ---------------------------------------------------------------
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.json
+credentials.json
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python-version
+
+# Test, coverage and type-check caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+
+# Jupyter (if you explore the data in notebooks)
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Packaging artifacts
+# ---------------------------------------------------------------
+*.zip
+
+# ---------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
